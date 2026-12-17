@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/**/{page,layout,loading,error,not-found,sitemap,robots}.ts{,x}",
+    "src/**/*.test.{ts,tsx}",
+    "e2e/**/*.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}"],
+  "vitest": false,
+  "ignoreDependencies": ["tailwindcss"],
+  "ignoreIssues": {
+    "src/components/ui/Skeleton.tsx": ["exports"]
+  }
+}
