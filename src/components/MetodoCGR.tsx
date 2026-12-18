@@ -66,8 +66,8 @@ export function MetodoCGR() {
       className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="space-y-8">
+          <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
               MÉTODO CGR
             </span>
@@ -84,16 +84,14 @@ export function MetodoCGR() {
             </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#1E242C] dark:bg-[#000204]">
-              <Image
-                src={assetPath("/images/obras-prontas/casa-10.webp")}
-                alt="Projeto arquitetônico executado com o Método CGR"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
-              />
-            </div>
+          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#1E242C] dark:bg-[#000204]">
+            <Image
+              src={assetPath("/images/obras-prontas/casa-10.webp")}
+              alt="Projeto arquitetônico executado com o Método CGR"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="object-cover"
+            />
           </div>
         </div>
 

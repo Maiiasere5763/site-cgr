@@ -134,8 +134,8 @@ export function PortfolioShowcase() {
       className="overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 text-[#000204] lg:py-20 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#E2E8F0] pb-6 md:flex-row md:items-end dark:border-[#1E242C]">
-          <div>
+        <div className="space-y-5">
+          <div className="w-full border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
               NOSSAS OBRAS
             </span>
@@ -145,7 +145,7 @@ export function PortfolioShowcase() {
                 em cada detalhe.
               </span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Conheça projetos que traduzem nossa experiência, capacidade de
               execução e compromisso com a qualidade construtiva.
             </p>
@@ -154,7 +154,7 @@ export function PortfolioShowcase() {
           <div
             role="tablist"
             aria-label="Filtrar fotos por ambiente"
-            className="flex flex-wrap gap-2"
+            className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1"
           >
             {FILTERS.map((tab) => {
               const active = filter === tab.id;
@@ -165,7 +165,7 @@ export function PortfolioShowcase() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleFilterChange(tab.id)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                     active
                       ? "bg-[#000204] text-white dark:bg-[#E5A93C] dark:text-[#000204]"
                       : "border border-[#000204]/20 bg-white text-[#4B5563] hover:border-[#000204] hover:text-[#000204] dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#8F98A3] dark:hover:border-[#E5A93C] dark:hover:text-[#F4F5F6]"

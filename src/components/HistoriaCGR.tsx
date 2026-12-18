@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Calendar, HardHat, Home, MapPin } from "lucide-react";
+import { Calendar, HardHat, Home, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { assetPath } from "@/lib/asset-path";
@@ -74,16 +74,6 @@ export function HistoriaCGR() {
                 acreditamos que grandes resultados começam com boas decisões.
               </p>
             </div>
-
-            <div className="mt-8">
-              <a
-                href="#metodo-cgr"
-                className="inline-flex items-center gap-2 rounded-full bg-[#000204] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#1E242C] dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
-              >
-                <span>Conheça nossa história</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
           </div>
 
           <div className="lg:col-span-6">
@@ -106,12 +96,12 @@ export function HistoriaCGR() {
               <div
                 key={item.value}
                 data-history-item
-                className="flex items-start gap-3.5"
+                className="flex flex-col items-center text-center"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#B97A14]/30 bg-white text-[#B97A14] dark:border-[#E5A93C]/30 dark:bg-[#000204] dark:text-[#E5A93C]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B97A14]/30 bg-white text-[#B97A14] dark:border-[#E5A93C]/30 dark:bg-[#000204] dark:text-[#E5A93C]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="mt-3">
                   <p className="font-display text-base font-bold leading-snug text-[#000204] dark:text-white">
                     {item.value}
                   </p>

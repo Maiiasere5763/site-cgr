@@ -63,16 +63,9 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p
-              data-hero-line
-              className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#94A3B8]"
-            >
-              A CGR é a construtora do investidor imobiliário.
-            </p>
-
             <h1
               data-hero-line
-              className="mt-4 font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]"
+              className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]"
             >
               É proibido errar{" "}
               <span className="text-[#B97A14] dark:text-[#E5A93C]">
