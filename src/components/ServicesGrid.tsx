@@ -136,8 +136,8 @@ export function ServicesGrid() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:flex-row sm:items-center sm:p-8 dark:border-[#1E242C] dark:bg-[#0B0E13]">
-          <div className="flex items-start gap-4">
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center sm:flex-row sm:p-8 sm:text-left dark:border-[#1E242C] dark:bg-[#0B0E13]">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B97A14]/30 bg-white text-[#B97A14] dark:border-[#E5A93C]/30 dark:bg-[#000204] dark:text-[#E5A93C]">
               <Target className="h-5 w-5" />
             </div>

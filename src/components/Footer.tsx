@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { assetPath } from "@/lib/asset-path";
 import { CGR_BRAND } from "@/lib/cgr-data";
 
 export function Footer() {
@@ -5,10 +7,21 @@ export function Footer() {
     <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 text-sm text-[#4B5563] dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#8F98A3]">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
         <div>
-          <p className="font-display text-lg font-bold tracking-[0.16em] text-[#000204] dark:text-white">
-            {CGR_BRAND.name.toUpperCase()}
-          </p>
-          <p className="mt-1 text-xs">{CGR_BRAND.address}</p>
+          <div className="flex items-center gap-3">
+            <div className="relative h-9 w-9 overflow-hidden rounded-full border border-[#E2E8F0] bg-white dark:border-[#1E242C]">
+              <Image
+                src={assetPath("/images/logo-cgr.webp")}
+                alt="Logo CGR Construtora"
+                fill
+                sizes="36px"
+                className="object-contain p-1"
+              />
+            </div>
+            <p className="font-display text-lg font-bold tracking-[0.16em] text-[#000204] dark:text-white">
+              {CGR_BRAND.name.toUpperCase()}
+            </p>
+          </div>
+          <p className="mt-2 text-xs">{CGR_BRAND.address}</p>
           <p className="mt-1 text-xs">
             {CGR_BRAND.email} • WhatsApp: {CGR_BRAND.whatsappDisplay}
           </p>

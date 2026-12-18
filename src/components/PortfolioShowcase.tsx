@@ -145,7 +145,7 @@ export function PortfolioShowcase() {
                 em cada detalhe.
               </span>
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mt-3 w-full text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Conheça projetos que traduzem nossa experiência, capacidade de
               execução e compromisso com a qualidade construtiva.
             </p>
@@ -165,7 +165,7 @@ export function PortfolioShowcase() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleFilterChange(tab.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold shadow-sm shadow-black/10 transition-all duration-200 hover:shadow-md dark:shadow-black/40 ${
                     active
                       ? "bg-[#000204] text-white dark:bg-[#E5A93C] dark:text-[#000204]"
                       : "border border-[#000204]/20 bg-white text-[#4B5563] hover:border-[#000204] hover:text-[#000204] dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#8F98A3] dark:hover:border-[#E5A93C] dark:hover:text-[#F4F5F6]"
@@ -198,7 +198,7 @@ export function PortfolioShowcase() {
                 type="button"
                 onClick={() => openPhoto(index, photo.id)}
                 data-cursor-label="Ver Obra"
-                className={`group relative shrink-0 overflow-hidden border border-[#E2E8F0] bg-[#000204] text-left focus:outline-none focus:ring-2 focus:ring-[#E5A93C] dark:border-[#1E242C] ${
+                className={`group relative shrink-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#000204] text-left focus:outline-none focus:ring-2 focus:ring-[#E5A93C] dark:border-[#1E242C] ${
                   filter === "todas"
                     ? "w-[82vw] snap-start sm:w-[46vw] lg:w-[29vw] aspect-[4/5]"
                     : "w-full aspect-[4/5]"
@@ -213,7 +213,7 @@ export function PortfolioShowcase() {
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#000204]/90 via-transparent to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center border border-white/25 bg-[#000204]/85 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#000204]/85 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <Expand className="h-4 w-4" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-3 p-4">
@@ -247,11 +247,11 @@ export function PortfolioShowcase() {
             className="absolute inset-0 bg-[#000204]/92 backdrop-blur-md"
           />
           <div
-            className={`relative z-10 w-full max-w-4xl overflow-hidden border border-[#1E242C] bg-[#0B0E13] shadow-2xl transition-all duration-200 ${
+            className={`relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-[#1E242C] bg-[#0B0E13] shadow-2xl transition-all duration-200 ${
               modalClosing ? "scale-95 opacity-0" : "scale-100 opacity-100"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-[#1E242C] px-5 py-3.5">
+            <div className="flex items-center justify-between rounded-t-2xl border-b border-[#1E242C] px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs font-bold text-[#E5A93C]">
                   {String((selectedIdx ?? 0) + 1).padStart(2, "0")} /{" "}
@@ -271,15 +271,20 @@ export function PortfolioShowcase() {
               </button>
             </div>
 
-            <div className="relative bg-[#000204]">
-              <ProgressiveImage
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                width={1600}
-                height={1067}
-                wrapperClassName="max-h-[74vh] w-full flex items-center justify-center"
-                className="max-h-[74vh] w-auto object-contain"
-              />
+            <div className="relative overflow-hidden rounded-b-2xl bg-[#000204] p-2 sm:p-3">
+              <div
+                key={activePhoto.id}
+                className="overflow-hidden rounded-xl animate-[cgr-photo-in_0.35s_ease-out]"
+              >
+                <ProgressiveImage
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  width={1600}
+                  height={1067}
+                  wrapperClassName="max-h-[72vh] w-full flex items-center justify-center"
+                  className="max-h-[72vh] w-auto rounded-xl object-contain"
+                />
+              </div>
 
               {filteredPhotos.length > 1 && (
                 <>
@@ -294,7 +299,7 @@ export function PortfolioShowcase() {
                             filteredPhotos.length,
                       )
                     }
-                    className="absolute top-1/2 left-3 -translate-y-1/2 border border-[#1E242C] bg-[#000204]/85 p-2.5 text-white hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                    className="absolute top-1/2 left-4 -translate-y-1/2 rounded-full border border-[#1E242C] bg-[#000204]/85 p-2.5 text-white shadow-md transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -306,7 +311,7 @@ export function PortfolioShowcase() {
                         i === null ? 0 : (i + 1) % filteredPhotos.length,
                       )
                     }
-                    className="absolute top-1/2 right-3 -translate-y-1/2 border border-[#1E242C] bg-[#000204]/85 p-2.5 text-white hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                    className="absolute top-1/2 right-4 -translate-y-1/2 rounded-full border border-[#1E242C] bg-[#000204]/85 p-2.5 text-white shadow-md transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>

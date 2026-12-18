@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, Loader2 } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { ArrowUpRight, Check, ChevronDown, Loader2 } from "lucide-react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
   buildLeadMessage,
@@ -10,6 +10,134 @@ import {
   QUALIFICATION_OPTIONS,
 } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
+
+interface PremiumSelectProps {
+  id: string;
+  label: string;
+  value: string;
+  options: readonly string[];
+  placeholder?: string;
+  onChange: (value: string) => void;
+}
+
+function PremiumSelect({
+  id,
+  label,
+  value,
+  options,
+  placeholder,
+  onChange,
+}: PremiumSelectProps) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-xs font-semibold tracking-wide text-[#000204] dark:text-[#F4F5F6]"
+      >
+        {label}
+      </label>
+      <button
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`flex w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 text-left text-base transition-all sm:text-sm dark:bg-[#000204] ${
+          open
+            ? "border-[#B97A14] ring-2 ring-[#B97A14]/15 dark:border-[#E5A93C] dark:ring-[#E5A93C]/15"
+            : "border-[#D1D5DB] hover:border-[#9CA3AF] dark:border-[#1E242C] dark:hover:border-[#334155]"
+        }`}
+      >
+        <span
+          className={
+            value
+              ? "truncate text-[#000204] dark:text-[#F4F5F6]"
+              : "truncate text-[#6B7280] dark:text-[#8F98A3]/70"
+          }
+        >
+          {value || placeholder || "Selecione uma opção"}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-[#B97A14] transition-transform duration-200 dark:text-[#E5A93C] ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-labelledby={id}
+          className="absolute right-0 left-0 z-30 mt-1.5 max-h-60 overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-xl shadow-black/10 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50"
+        >
+          {placeholder && (
+            <button
+              type="button"
+              role="option"
+              aria-selected={value === ""}
+              onClick={() => {
+                onChange("");
+                setOpen(false);
+              }}
+              className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                value === ""
+                  ? "bg-[#B97A14]/10 font-semibold text-[#B97A14] dark:bg-[#E5A93C]/15 dark:text-[#E5A93C]"
+                  : "text-[#6B7280] hover:bg-[#F8FAFC] dark:text-[#8F98A3] dark:hover:bg-[#1A2028]"
+              }`}
+            >
+              <span>{placeholder}</span>
+              {value === "" && <Check className="h-3.5 w-3.5 shrink-0" />}
+            </button>
+          )}
+          {options.map((opt) => {
+            const selected = value === opt;
+            return (
+              <button
+                key={opt}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                onClick={() => {
+                  onChange(opt);
+                  setOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                  selected
+                    ? "bg-[#B97A14]/10 font-semibold text-[#B97A14] dark:bg-[#E5A93C]/15 dark:text-[#E5A93C]"
+                    : "text-[#000204] hover:bg-[#F8FAFC] dark:text-[#F4F5F6] dark:hover:bg-[#1A2028]"
+                }`}
+              >
+                <span>{opt}</span>
+                {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function FaqAndContact() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -45,10 +173,7 @@ export function FaqAndContact() {
   };
 
   const inputClassName =
-    "w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] placeholder:text-[#6B7280] transition-colors focus:border-[#B97A14] focus:ring-2 focus:ring-[#B97A14]/15 focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:placeholder:text-[#8F98A3]/60 dark:focus:border-[#E5A93C] dark:focus:ring-[#E5A93C]/15";
-
-  const selectClassName =
-    "cgr-select w-full rounded-xl border border-[#D1D5DB] bg-white py-3 pr-10 pl-4 text-base text-[#000204] transition-colors focus:border-[#B97A14] focus:ring-2 focus:ring-[#B97A14]/15 focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:focus:border-[#E5A93C] dark:focus:ring-[#E5A93C]/15";
+    "w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] placeholder:text-[#6B7280] transition-colors hover:border-[#9CA3AF] focus:border-[#B97A14] focus:ring-2 focus:ring-[#B97A14]/15 focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:placeholder:text-[#8F98A3]/60 dark:hover:border-[#334155] dark:focus:border-[#E5A93C] dark:focus:ring-[#E5A93C]/15";
 
   return (
     <section
@@ -102,7 +227,7 @@ export function FaqAndContact() {
         </div>
 
         <div id="contato" className="lg:col-span-7">
-          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-sm sm:p-9 dark:border-[#1E242C] dark:bg-[#0B0E13]">
+          <div className="overflow-visible rounded-2xl border border-[#E2E8F0] border-t-2 border-t-[#B97A14] bg-[#F8FAFC] p-7 shadow-lg shadow-black/[0.03] sm:p-9 dark:border-[#1E242C] dark:border-t-[#E5A93C] dark:bg-[#0B0E13] dark:shadow-black/30">
             <div className="border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
                 VAMOS CONVERSAR SOBRE SEU PROJETO
@@ -136,29 +261,13 @@ export function FaqAndContact() {
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="lead-cidade"
-                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#000204] dark:text-[#F4F5F6]"
-                  >
-                    Cidade do empreendimento
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="lead-cidade"
-                      value={cidade}
-                      onChange={(e) => setCidade(e.target.value)}
-                      className={selectClassName}
-                    >
-                      {QUALIFICATION_OPTIONS.cidades.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#B97A14] dark:text-[#E5A93C]" />
-                  </div>
-                </div>
+                <PremiumSelect
+                  id="lead-cidade"
+                  label="Cidade do empreendimento"
+                  value={cidade}
+                  options={QUALIFICATION_OPTIONS.cidades}
+                  onChange={setCidade}
+                />
               </div>
 
               {cidade === "Outra cidade (informar)" && (
@@ -181,86 +290,38 @@ export function FaqAndContact() {
                 </div>
               )}
 
-              <div>
-                <label
-                  htmlFor="lead-interesse"
-                  className="mb-1.5 block text-xs font-semibold tracking-wide text-[#000204] dark:text-[#F4F5F6]"
-                >
-                  Qual é o seu interesse?
-                </label>
-                <div className="relative">
-                  <select
-                    id="lead-interesse"
-                    value={interesse}
-                    onChange={(e) => setInteresse(e.target.value)}
-                    className={selectClassName}
-                  >
-                    {QUALIFICATION_OPTIONS.interesses.map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#B97A14] dark:text-[#E5A93C]" />
-                </div>
-              </div>
+              <PremiumSelect
+                id="lead-interesse"
+                label="Qual é o seu interesse?"
+                value={interesse}
+                options={QUALIFICATION_OPTIONS.interesses}
+                onChange={setInteresse}
+              />
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="lead-etapa"
-                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#000204] dark:text-[#F4F5F6]"
-                  >
-                    Em qual etapa você está?
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="lead-etapa"
-                      value={etapa}
-                      onChange={(e) => setEtapa(e.target.value)}
-                      className={selectClassName}
-                    >
-                      {QUALIFICATION_OPTIONS.etapas.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#B97A14] dark:text-[#E5A93C]" />
-                  </div>
-                </div>
+                <PremiumSelect
+                  id="lead-etapa"
+                  label="Em qual etapa você está?"
+                  value={etapa}
+                  options={QUALIFICATION_OPTIONS.etapas}
+                  onChange={setEtapa}
+                />
 
-                <div>
-                  <label
-                    htmlFor="lead-viabilizacao"
-                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#000204] dark:text-[#F4F5F6]"
-                  >
-                    Como pretende viabilizar o projeto? (Opcional)
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="lead-viabilizacao"
-                      value={viabilizacao}
-                      onChange={(e) => setViabilizacao(e.target.value)}
-                      className={selectClassName}
-                    >
-                      <option value="">Selecione uma opção</option>
-                      {QUALIFICATION_OPTIONS.viabilizacao.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#B97A14] dark:text-[#E5A93C]" />
-                  </div>
-                </div>
+                <PremiumSelect
+                  id="lead-viabilizacao"
+                  label="Como pretende viabilizar o projeto? (Opcional)"
+                  value={viabilizacao}
+                  placeholder="Selecione uma opção"
+                  options={QUALIFICATION_OPTIONS.viabilizacao}
+                  onChange={setViabilizacao}
+                />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
                 data-cursor-label="Enviar"
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#000204] px-6 py-4 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#0B0E13] disabled:opacity-70 dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#000204] px-6 py-4 text-sm font-bold text-white shadow-md transition-all hover:bg-[#0B0E13] hover:shadow-lg disabled:opacity-70 dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
               >
                 {submitting ? (
                   <>

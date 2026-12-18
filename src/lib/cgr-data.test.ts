@@ -80,7 +80,7 @@ describe("cgr-data", () => {
     expect(QUALIFICATION_OPTIONS.interesses).toHaveLength(10);
     expect(QUALIFICATION_OPTIONS.etapas).toHaveLength(6);
     expect(QUALIFICATION_OPTIONS.viabilizacao).toHaveLength(5);
-    expect(OBRAS_PRONTAS_PHOTOS.length).toBe(10);
+    expect(OBRAS_PRONTAS_PHOTOS.length).toBe(20);
     for (const photo of OBRAS_PRONTAS_PHOTOS) {
       expect(photo.src).toMatch(/^\/images\/obras-prontas\/casa-\d{2}\.webp$/);
     }
