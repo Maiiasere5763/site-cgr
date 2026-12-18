@@ -14,10 +14,10 @@ import { buildWhatsAppUrl } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 const NAV_LINKS = [
-  { href: "#historia", label: "História" },
-  { href: "#especialidades", label: "Especialidades" },
-  { href: "#obras", label: "Obras Prontas" },
-  { href: "#duvidas", label: "Dúvidas" },
+  { href: "#historia", label: "Sobre a CGR" },
+  { href: "#especialidades", label: "Soluções" },
+  { href: "#obras", label: "Nossas Obras" },
+  { href: "#metodo-cgr", label: "Método CGR" },
 ];
 
 const NEXT_THEME: Record<ThemePreference, ThemePreference> = {

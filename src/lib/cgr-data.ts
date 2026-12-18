@@ -12,8 +12,27 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  highlights: string[];
+  image: string;
+  imageAlt: string;
+  interestValue: string;
   whatsappMessage: string;
+}
+
+export interface MetricItem {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface MetodoPilar {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface MetodoEtapa {
+  id: string;
+  label: string;
 }
 
 export interface HistoryMilestone {
@@ -30,9 +49,11 @@ export interface FaqItem {
 export const CGR_BRAND = {
   name: "CGR Construtora",
   shortName: "CGR",
-  positioning: "A CGR é a construtora do investidor imobiliário.",
+  positioning: "EXPERIÊNCIA EM CONSTRUÇÃO. INTELIGÊNCIA IMOBILIÁRIA.",
   tagline:
-    "Desde 2017 em Cascavel e Toledo, construímos casas de alto padrão, prédios e unidades Minha Casa Minha Vida com custo fechado antes de abrir a vala.",
+    "Unimos experiência, gestão profissional e inteligência imobiliária para transformar projetos em patrimônios de valor.",
+  subtagline:
+    "Residências de alto padrão, construções para investimento e empreendimentos imobiliários.",
   foundationYear: 2017,
   domain: "https://construtoracgr.com.br",
   whatsappNumber: "554522210109",
@@ -41,6 +62,50 @@ export const CGR_BRAND = {
   regions: ["Cascavel/PR", "Toledo/PR", "Oeste do Paraná"],
   email: "contato@construtoracgr.com.br",
   address: "Cascavel, Paraná. Atendimento no Oeste do PR.",
+} as const;
+
+export const HERO_METRICS: MetricItem[] = [
+  { value: "80+", label: "Obras realizadas" },
+  { value: "Desde 2017", label: "Construindo experiência" },
+  { value: "Cascavel e região", label: "Atuação regional" },
+];
+
+export const SOBRE_HIGHLIGHTS: MetricItem[] = [
+  { value: "80+", label: "Obras realizadas" },
+  { value: "Desde 2017", label: "Construindo experiência" },
+  { value: "Cascavel e região", label: "Atuação sólida no Oeste do Paraná" },
+  { value: "Residenciais, prédios e empreendimentos", label: "" },
+];
+
+export const QUALIFICATION_OPTIONS = {
+  cidades: ["Cascavel", "Toledo", "Outra cidade (informar)"],
+  interesses: [
+    "Construir uma residência de alto padrão",
+    "Construir uma residência convencional",
+    "Construir pelo Minha Casa Minha Vida",
+    "Construir imóveis para venda ou locação",
+    "Construir um edifício",
+    "Construir um imóvel comercial ou industrial",
+    "Desenvolver um loteamento",
+    "Tenho um terreno e busco uma parceria",
+    "Busco oportunidades de investimento imobiliário",
+    "Outros interesses",
+  ],
+  etapas: [
+    "Estou começando a planejar",
+    "Ainda não tenho terreno",
+    "Já tenho terreno",
+    "Já tenho terreno e projeto",
+    "Estou buscando uma construtora",
+    "Tenho uma obra em andamento",
+  ],
+  viabilizacao: [
+    "Recursos próprios",
+    "Financiamento bancário",
+    "Recursos próprios e financiamento",
+    "Parceria ou permuta",
+    "Ainda estou avaliando",
+  ],
 } as const;
 
 export const SEO_KEYWORDS = [
@@ -64,12 +129,27 @@ export function buildWhatsAppUrl(customMessage?: string): string {
 export function buildLeadMessage(input: {
   nome: string;
   cidade: string;
-  tipoObra: string;
-  possuiTerreno: string;
+  outraCidade?: string;
+  interesse: string;
+  etapa: string;
+  viabilizacao?: string;
 }): string {
   const nome = input.nome.trim() || "Cliente";
-  const cidade = input.cidade.trim() || "Cascavel/PR";
-  return `Olá, equipe CGR Construtora! Meu nome é ${nome}. Tenho interesse em ${input.tipoObra} em ${cidade} (${input.possuiTerreno}). Quero agendar uma conversa técnica.`;
+  const cidade =
+    input.cidade === "Outra cidade (informar)" && input.outraCidade?.trim()
+      ? input.outraCidade.trim()
+      : input.cidade.trim() || "Cascavel";
+  const linhas = [
+    `Olá, equipe CGR Construtora! Meu nome é ${nome}.`,
+    `• Cidade do empreendimento: ${cidade}`,
+    `• Interesse: ${input.interesse}`,
+    `• Etapa atual: ${input.etapa}`,
+  ];
+  if (input.viabilizacao?.trim()) {
+    linhas.push(`• Viabilização: ${input.viabilizacao.trim()}`);
+  }
+  linhas.push("Gostaria de conversar com um especialista sobre o meu projeto.");
+  return linhas.join("\n");
 }
 
 export const HISTORY_MILESTONES: HistoryMilestone[] = [
@@ -92,41 +172,77 @@ export const HISTORY_MILESTONES: HistoryMilestone[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "alto-padrao",
-    title: "Casas de Alto Padrão",
+    id: "residencias-personalizadas",
+    title: "Residências personalizadas",
     description:
-      "Você traz o projeto e nós executamos esquadrias amplas, pedra natural, pé-direito duplo e área de lazer sem improvisar no canteiro.",
-    highlights: [
-      "Planilha fechada antes da fundação",
-      "Alinhamento semanal com seu arquiteto",
-    ],
+      "Construções de alto padrão que traduzem seu estilo de vida, com conforto, qualidade e atenção aos detalhes.",
+    image: assetPath("/images/obras-prontas/casa-06.webp"),
+    imageAlt: "Residência neoclássica personalizada executada pela CGR",
+    interestValue: "Construir uma residência de alto padrão",
     whatsappMessage:
-      "Olá! Quero orçamento para construir uma casa de alto padrão com a CGR Construtora.",
+      "Olá! Quero conversar sobre a construção de uma residência personalizada de alto padrão com a CGR.",
   },
   {
-    id: "predios",
-    title: "Prédios",
+    id: "construcao-investimento",
+    title: "Construção para investimento",
     description:
-      "Obras multifamiliares e incorporações com compras programadas para não perder meses de rentabilidade por atraso de entrega.",
-    highlights: [
-      "Cronograma físico e financeiro por etapa",
-      "Gestão simultânea de frentes de trabalho",
-    ],
+      "Soluções para quem deseja construir para vender, alugar ou gerar renda, com planejamento e visão de mercado.",
+    image: assetPath("/images/obras-prontas/casa-01.webp"),
+    imageAlt: "Casa contemporânea construída para valorização e venda",
+    interestValue: "Construir imóveis para venda ou locação",
     whatsappMessage:
-      "Olá! Tenho interesse em construir um prédio/empreendimento com a CGR Construtora.",
+      "Olá! Tenho interesse em construção para investimento com a CGR Construtora.",
   },
   {
-    id: "mcmv",
-    title: "Minha Casa Minha Vida",
+    id: "empreendimentos-imobiliarios",
+    title: "Empreendimentos imobiliários",
     description:
-      "Unidades econômicas dentro do caderno técnico de financiamento, com canteiro padronizado para girar capital rápido.",
-    highlights: [
-      "Conformidade com vistorias e medições Caixa",
-      "Redução de desperdício em escala",
-    ],
+      "Planejamento e execução de projetos imobiliários, integrando engenharia, gestão de obras e inteligência financeira.",
+    image: assetPath("/images/obras-prontas/casa-10.webp"),
+    imageAlt: "Empreendimento com pórtico arquitetônico e gestão CGR",
+    interestValue: "Construir um edifício",
     whatsappMessage:
-      "Olá! Quero conversar sobre construção no padrão Minha Casa Minha Vida com a CGR.",
+      "Olá! Quero conversar sobre planejamento e execução de empreendimentos imobiliários com a CGR.",
   },
+  {
+    id: "inteligencia-imobiliaria",
+    title: "Inteligência imobiliária",
+    description:
+      "Orientação para proprietários de terrenos, investidores e empresários que desejam avaliar e desenvolver novas oportunidades imobiliárias.",
+    image: assetPath("/images/obras-prontas/casa-04.webp"),
+    imageAlt: "Projeto avaliado com inteligência imobiliária pela CGR",
+    interestValue: "Busco oportunidades de investimento imobiliário",
+    whatsappMessage:
+      "Olá! Quero conhecer a frente de inteligência imobiliária e parcerias da CGR Construtora.",
+  },
+];
+
+export const METODO_CGR_PILARES: MetodoPilar[] = [
+  {
+    id: "confianca",
+    title: "Confiança para decidir.",
+    description:
+      "Informação, experiência e transparência para orientar suas decisões desde o primeiro momento.",
+  },
+  {
+    id: "gestao",
+    title: "Gestão para construir.",
+    description:
+      "Planejamento, organização e acompanhamento profissional durante toda a execução da obra.",
+  },
+  {
+    id: "resultado",
+    title: "Resultado para valorizar.",
+    description:
+      "Qualidade construtiva e visão patrimonial orientadas aos objetivos de cada cliente: morar, investir ou expandir.",
+  },
+];
+
+export const METODO_CGR_ETAPAS: MetodoEtapa[] = [
+  { id: "objetivo", label: "Entendemos seu objetivo" },
+  { id: "planejamento", label: "Planejamos o projeto" },
+  { id: "execucao", label: "Executamos com gestão e controle" },
+  { id: "entrega", label: "Entregamos com qualidade" },
 ];
 
 export const OBRAS_PRONTAS_PHOTOS: ObraPhoto[] = [

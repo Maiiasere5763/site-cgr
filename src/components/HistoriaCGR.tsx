@@ -3,7 +3,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
-import { HISTORY_MILESTONES } from "@/lib/cgr-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,50 +40,38 @@ export function HistoriaCGR() {
       className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-8 border-b border-[#E2E8F0] pb-10 lg:grid-cols-12 lg:items-end dark:border-[#1E242C]">
-          <div className="lg:col-span-7">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
-              Nossa História
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+              SOBRE A CGR
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-5xl">
-              Quase 10 anos assinando obras no Oeste do Paraná.
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+              Uma trajetória construída sobre{" "}
+              <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                bases sólidas.
+              </span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 lg:col-span-5">
-            <div className="border-l border-[#B97A14] pl-4 dark:border-[#E5A93C]">
-              <p className="font-display text-3xl font-bold">2017</p>
-              <p className="mt-1 text-xs text-[#4B5563] dark:text-[#8F98A3]">
-                Ano de fundação (10 anos em 2027)
-              </p>
-            </div>
-            <div className="border-l border-[#B97A14] pl-4 dark:border-[#E5A93C]">
-              <p className="font-display text-3xl font-bold">5 casas</p>
-              <p className="mt-1 text-xs text-[#475569] dark:text-[#8F98A3]">
-                Projetos de alto padrão exibidos abaixo
-              </p>
-            </div>
+          <div
+            data-history-item
+            className="space-y-4 text-base leading-relaxed text-[#4B5563] lg:col-span-7 dark:text-[#8F98A3]"
+          >
+            <p>
+              Desde 2017, a CGR atua no Oeste do Paraná, reunindo experiência
+              empresarial, conhecimento construtivo e gestão profissional para
+              transformar projetos em realidade.
+            </p>
+            <p>
+              Nossa atuação vai além da execução de obras. Trabalhamos para
+              orientar decisões, organizar investimentos e entregar soluções
+              construtivas alinhadas aos objetivos de cada cliente.
+            </p>
+            <p>
+              Seja para morar, investir ou desenvolver um empreendimento,
+              acreditamos que grandes resultados começam com boas decisões.
+            </p>
           </div>
-        </div>
-
-        <div className="mt-10 grid gap-8 lg:grid-cols-3">
-          {HISTORY_MILESTONES.map((item) => (
-            <article
-              key={item.year}
-              data-history-item
-              className="border-t border-[#E2E8F0] pt-6 dark:border-[#1E242C]"
-            >
-              <span className="font-mono text-sm font-bold text-[#B97A14] dark:text-[#E5A93C]">
-                {item.year}
-              </span>
-              <h3 className="mt-2 font-display text-xl font-bold">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-                {item.text}
-              </p>
-            </article>
-          ))}
         </div>
       </div>
     </section>

@@ -67,7 +67,7 @@ export function Hero() {
               data-hero-line
               className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B97A14] dark:text-[#E5A93C]"
             >
-              {CGR_BRAND.positioning}
+              A CGR é a construtora do investidor imobiliário.
             </p>
 
             <h1
@@ -80,12 +80,23 @@ export function Hero() {
               </span>
             </h1>
 
-            <p
-              data-hero-line
-              className="mt-6 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
-            >
-              {CGR_BRAND.tagline}
-            </p>
+            <div data-hero-line className="mt-6 max-w-xl space-y-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B97A14] dark:text-[#E5A93C]">
+                A CGR é a construtora do investidor imobiliário.
+              </p>
+              <p className="font-display text-xl font-bold text-[#000204] sm:text-2xl dark:text-white">
+                Mais do que construir imóveis.{" "}
+                <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                  Construímos patrimônio.
+                </span>
+              </p>
+              <p className="text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+                {CGR_BRAND.tagline}
+              </p>
+              <p className="text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+                {CGR_BRAND.subtagline}
+              </p>
+            </div>
 
             <div
               data-hero-line
@@ -99,7 +110,7 @@ export function Hero() {
                 data-cursor-label="WhatsApp"
                 className="rounded-full bg-[#000204] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#0B0E13] dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
               >
-                <span>Falar com a Engenharia</span>
+                <span>Converse com nossos especialistas</span>
                 <ArrowUpRight className="h-4 w-4" />
               </MagneticLink>
 
@@ -107,7 +118,7 @@ export function Hero() {
                 href="#obras"
                 className="inline-flex items-center gap-1.5 border-b border-[#000204]/25 pb-1 text-sm font-medium hover:border-[#B97A14] hover:text-[#B97A14] dark:border-[#1E242C] dark:hover:border-[#E5A93C] dark:hover:text-[#E5A93C]"
               >
-                <span>Ver Obras Prontas</span>
+                <span>Conheça nossas obras</span>
                 <ArrowDownRight className="h-4 w-4 text-[#B97A14] dark:text-[#E5A93C]" />
               </a>
             </div>

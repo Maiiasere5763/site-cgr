@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { HistoriaCGR } from "@/components/HistoriaCGR";
+import { MetodoCGR } from "@/components/MetodoCGR";
 import { Navbar } from "@/components/Navbar";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { SectionSkeleton } from "@/components/ui/Skeleton";
@@ -71,6 +72,7 @@ export default function HomePage() {
         <HistoriaCGR />
         <ServicesGrid />
         <PortfolioShowcase />
+        <MetodoCGR />
         <FaqAndContact />
       </main>
       <Footer />

@@ -19,19 +19,25 @@ export function Footer() {
             href="#historia"
             className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
           >
-            História
+            Sobre a CGR
           </a>
           <a
             href="#especialidades"
             className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
           >
-            Especialidades
+            Soluções
           </a>
           <a
             href="#obras"
             className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
           >
-            Obras Prontas
+            Nossas Obras
+          </a>
+          <a
+            href="#metodo-cgr"
+            className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
+          >
+            Método CGR
           </a>
           <a
             href="/sitemap.xml"
