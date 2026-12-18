@@ -9,9 +9,14 @@ test.describe("CGR Construtora — E2E, Mobile & SEO", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /É proibido errar no investimento/i,
+        name: /Mais do que construir imóveis/i,
       }),
     ).toBeVisible();
+
+    await expect(page.locator("#sobre")).toBeAttached();
+    await expect(page.locator("#solucoes")).toBeAttached();
+    await expect(page.locator("#metodo-cgr")).toBeAttached();
+    await expect(page.locator("#lead-viabilizacao")).toBeAttached();
 
     // Botão da barra superior deve exibir o ícone do WhatsApp sem o número de telefone
     const waBtn = page.getByTestId("navbar-whatsapp-btn");

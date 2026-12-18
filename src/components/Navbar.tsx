@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { MagneticLink } from "@/components/motion/MagneticButton";
@@ -14,10 +14,10 @@ import { buildWhatsAppUrl } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 const NAV_LINKS = [
-  { href: "#historia", label: "História" },
-  { href: "#especialidades", label: "Especialidades" },
-  { href: "#obras", label: "Obras Prontas" },
-  { href: "#duvidas", label: "Dúvidas" },
+  { href: "#sobre", label: "Sobre a CGR" },
+  { href: "#solucoes", label: "Soluções" },
+  { href: "#obras", label: "Nossas Obras" },
+  { href: "#metodo-cgr", label: "Método CGR" },
 ];
 
 const NEXT_THEME: Record<ThemePreference, ThemePreference> = {
@@ -44,26 +44,18 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5">
         <a
           href="#topo"
-          className="group flex items-center gap-3"
+          className="group flex items-center"
           aria-label="CGR Construtora - Início"
         >
-          <div className="relative h-10 w-10 overflow-hidden border border-[#E2E8F0] bg-white dark:border-[#1E242C]">
+          <div className="relative h-10 w-36 overflow-hidden rounded-md bg-white px-1.5 py-0.5 sm:h-11 sm:w-44">
             <Image
-              src={assetPath("/images/logo-cgr.webp")}
+              src={assetPath("/images/logo-cgr-v2.webp")}
               alt="Logo CGR Construtora"
               fill
-              sizes="40px"
-              className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+              sizes="176px"
+              className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.02]"
               priority
             />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-lg font-bold tracking-[0.14em] text-[#000204] dark:text-white">
-              CGR
-            </span>
-            <span className="text-[10px] font-medium tracking-[0.26em] text-[#4B5563] dark:text-[#8F98A3]">
-              CONSTRUTORA
-            </span>
           </div>
         </a>
 
@@ -92,6 +84,14 @@ export function Navbar() {
           >
             <ThemeIcon className="h-4 w-4" />
           </button>
+
+          <a
+            href="#contato"
+            className="hidden items-center gap-1.5 rounded-full bg-[#000204] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1E242C] sm:inline-flex dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
+          >
+            <span>Fale Conosco</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
 
           <MagneticLink
             href={buildWhatsAppUrl()}

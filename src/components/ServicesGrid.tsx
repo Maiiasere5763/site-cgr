@@ -2,12 +2,25 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Home,
+  Layers,
+  MapPin,
+  Target,
+} from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { MagneticLink } from "@/components/motion/MagneticButton";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { assetPath } from "@/lib/asset-path";
 import { buildWhatsAppUrl, SERVICES } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const SERVICE_ICONS = [Home, Layers, Building2, MapPin];
 
 export function ServicesGrid() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -19,15 +32,15 @@ export function ServicesGrid() {
     if (reduceMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-service-band]", {
-        y: 24,
+      gsap.from("[data-service-card]", {
+        y: 26,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.7,
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
+          start: "top 78%",
           once: true,
         },
       });
@@ -38,77 +51,119 @@ export function ServicesGrid() {
 
   return (
     <section
-      id="especialidades"
+      id="solucoes"
       ref={sectionRef}
       className="border-b border-[#E2E8F0] bg-white py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="border-b border-[#E2E8F0] pb-8 dark:border-[#1E242C]">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
-            Especialização
-          </span>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-[-0.02em] sm:text-5xl">
-            Casas de alto padrão, prédios e Minha Casa Minha Vida em Cascavel e
-            Toledo.
-          </h2>
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+              SOLUÇÕES
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+              Cada projeto tem um propósito.{" "}
+              <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                Nós ajudamos a construir o seu.
+              </span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              Soluções completas em construção civil, com gestão profissional,
+              planejamento e qualidade em cada etapa.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm dark:border-[#1E242C] dark:bg-[#0B0E13]">
+              <Image
+                src={assetPath("/images/obras-prontas/casa-05.webp")}
+                alt="Residência de alto padrão com área de lazer e piscina executada pela CGR"
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="divide-y divide-[#E2E8F0] border-b border-[#E2E8F0] dark:divide-[#1E242C] dark:border-[#1E242C]">
-          {SERVICES.map((service) => (
-            <article
-              key={service.id}
-              data-service-band
-              className="group relative grid gap-6 overflow-hidden py-9 transition-colors hover:bg-[#F8FAFC]/60 lg:grid-cols-12 lg:items-center lg:px-4 dark:hover:bg-[#0B0E13]/60"
-            >
-              {/* Textura arquitetônica sutil com opacidade 50% */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-50"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(135deg, rgba(148,163,184,0.12) 0px, rgba(148,163,184,0.12) 1px, transparent 1px, transparent 14px)",
-                }}
-              />
-
-              <div className="relative z-10 lg:col-span-4">
-                <h3 className="font-display text-2xl font-bold transition-transform duration-300 group-hover:translate-x-1">
-                  {service.title}
-                </h3>
-              </div>
-
-              <div className="relative z-10 lg:col-span-5">
-                <p className="text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-                  {service.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
-                  {service.highlights.map((item) => (
-                    <span
-                      key={item}
-                      className="border-l border-[#B97A14] pl-2.5 dark:border-[#E5A93C]"
-                    >
-                      {item}
-                    </span>
-                  ))}
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((service, idx) => {
+            const Icon = SERVICE_ICONS[idx] ?? Home;
+            return (
+              <article
+                key={service.id}
+                data-service-card
+                className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-colors hover:border-[#B97A14]/50 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:hover:border-[#E5A93C]/50"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#000204]">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                  />
                 </div>
-              </div>
 
-              <div className="relative z-10 flex lg:col-span-3 lg:justify-end">
-                <a
-                  href={buildWhatsAppUrl(service.whatsappMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("cta_service_whatsapp", { service: service.id })
-                  }
-                  data-cursor-label="Orçamento"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#000204]/20 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#000204] transition-colors hover:bg-[#000204] hover:text-white dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6] dark:hover:border-[#E5A93C] dark:hover:bg-[#E5A93C] dark:hover:text-[#000204]"
-                >
-                  <span>Orçar Projeto</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </article>
-          ))}
+                <div className="flex flex-1 flex-col p-5">
+                  <Icon className="h-6 w-6 text-[#B97A14] dark:text-[#E5A93C]" />
+                  <h3 className="mt-3 font-display text-lg font-bold leading-snug">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-5 pt-2">
+                    <a
+                      href={buildWhatsAppUrl(service.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("cta_service_card_click", {
+                          service: service.id,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 border-b border-[#B97A14]/40 pb-0.5 text-sm font-semibold text-[#B97A14] transition-colors hover:border-[#B97A14] dark:border-[#E5A93C]/40 dark:text-[#E5A93C] dark:hover:border-[#E5A93C]"
+                    >
+                      <span>Saiba mais</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:flex-row sm:items-center sm:p-8 dark:border-[#1E242C] dark:bg-[#0B0E13]">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B97A14]/30 bg-white text-[#B97A14] dark:border-[#E5A93C]/30 dark:bg-[#000204] dark:text-[#E5A93C]">
+              <Target className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-bold">
+                Vamos conversar sobre o seu projeto?
+              </h3>
+              <p className="mt-1 text-sm text-[#4B5563] dark:text-[#8F98A3]">
+                Nossa equipe está pronta para entender seus objetivos e indicar
+                a melhor solução.
+              </p>
+            </div>
+          </div>
+
+          <MagneticLink
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_whatsapp_solucoes_click")}
+            data-cursor-label="WhatsApp"
+            className="shrink-0 rounded-full bg-[#000204] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1E242C] dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
+          >
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366] dark:text-[#000204]" />
+            <span>Falar com um especialista</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </MagneticLink>
         </div>
       </div>
     </section>

@@ -9,10 +9,7 @@ const nextConfig: NextConfig = {
         basePath: "/site-cgr",
         images: { unoptimized: true },
       }
-    : {
-        cacheComponents: true,
-        partialPrefetching: true,
-      }),
+    : {}),
   turbopack: {
     rules: {
       "*.css": {

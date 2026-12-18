@@ -136,15 +136,18 @@ export function PortfolioShowcase() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col justify-between gap-6 border-b border-[#E2E8F0] pb-6 md:flex-row md:items-end dark:border-[#1E242C]">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
-              Obras Entregues
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+              NOSSAS OBRAS
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] sm:text-5xl">
-              Casas prontas, chaves entregues.
+            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+              Nossa qualidade está presente{" "}
+              <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                em cada detalhe.
+              </span>
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#4B5563] dark:text-[#8F98A3]">
-              Role para percorrer as residências construídas pela CGR ou filtre
-              por ambiente.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              Conheça projetos que traduzem nossa experiência, capacidade de
+              execução e compromisso com a qualidade construtiva.
             </p>
           </div>
 

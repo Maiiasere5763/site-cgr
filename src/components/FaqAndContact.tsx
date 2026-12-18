@@ -3,22 +3,40 @@
 import { ArrowUpRight, ChevronDown, Loader2 } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { buildLeadMessage, buildWhatsAppUrl, FAQS } from "@/lib/cgr-data";
+import {
+  buildLeadMessage,
+  buildWhatsAppUrl,
+  FAQS,
+  QUALIFICATION_OPTIONS,
+} from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 export function FaqAndContact() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [nome, setNome] = useState("");
-  const [cidade, setCidade] = useState("Cascavel/PR");
-  const [tipoObra, setTipoObra] = useState("Casa de Alto Padrão");
-  const [possuiTerreno, setPossuiTerreno] = useState("Já tenho terreno");
+  const [cidade, setCidade] = useState<string>(
+    QUALIFICATION_OPTIONS.cidades[0],
+  );
+  const [outraCidade, setOutraCidade] = useState("");
+  const [interesse, setInteresse] = useState<string>(
+    QUALIFICATION_OPTIONS.interesses[0],
+  );
+  const [etapa, setEtapa] = useState<string>(QUALIFICATION_OPTIONS.etapas[0]);
+  const [viabilizacao, setViabilizacao] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    const msg = buildLeadMessage({ nome, cidade, tipoObra, possuiTerreno });
-    trackEvent("lead_form_submit", { cidade, tipoObra });
+    const msg = buildLeadMessage({
+      nome,
+      cidade,
+      outraCidade,
+      interesse,
+      etapa,
+      viabilizacao,
+    });
+    trackEvent("lead_form_submit", { cidade, interesse, etapa });
 
     window.setTimeout(() => {
       setSubmitting(false);
@@ -26,14 +44,17 @@ export function FaqAndContact() {
     }, 350);
   };
 
+  const selectClassName =
+    "w-full rounded-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:focus:border-[#E5A93C]";
+
   return (
     <section
       id="duvidas"
       className="bg-white py-20 text-[#000204] lg:py-28 dark:bg-[#000204] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+        <div className="lg:col-span-5">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
             Perguntas Diretas
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
@@ -77,20 +98,24 @@ export function FaqAndContact() {
           </div>
         </div>
 
-        <div id="contato" className="lg:col-span-6">
-          <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-7 sm:p-9 dark:border-[#1E242C] dark:bg-[#0B0E13]">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
-              Solicite orçamento
+        <div id="contato" className="lg:col-span-7">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 sm:p-9 dark:border-[#1E242C] dark:bg-[#0B0E13]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+              VAMOS CONVERSAR SOBRE SEU PROJETO
             </span>
-            <h3 className="mt-2 font-display text-2xl font-bold">
-              Fale direto com a engenharia.
+            <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+              Grandes projetos começam com uma conversa.
             </h3>
+            <p className="mt-2 text-sm text-[#4B5563] dark:text-[#8F98A3]">
+              Conte-nos um pouco sobre seus planos. Nossa equipe está preparada
+              para ajudar você a dar o próximo passo.
+            </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
                 <label
                   htmlFor="lead-nome"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4B5563] dark:text-[#8F98A3]"
+                  className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
                 >
                   Seu nome
                 </label>
@@ -100,79 +125,113 @@ export function FaqAndContact() {
                   required
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  placeholder="Ex.: João Silva"
-                  className="w-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] placeholder:text-[#6B7280] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:placeholder:text-[#8F98A3]/60 dark:focus:border-[#E5A93C]"
+                  placeholder="Como podemos chamar você?"
+                  className="w-full rounded-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] placeholder:text-[#6B7280] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:placeholder:text-[#8F98A3]/60 dark:focus:border-[#E5A93C]"
                 />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="lead-cidade"
-                    className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4B5563] dark:text-[#8F98A3]"
-                  >
-                    Cidade da obra
-                  </label>
-                  <select
-                    id="lead-cidade"
-                    value={cidade}
-                    onChange={(e) => setCidade(e.target.value)}
-                    className="w-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:focus:border-[#E5A93C]"
-                  >
-                    <option value="Cascavel/PR">Cascavel/PR</option>
-                    <option value="Toledo/PR">Toledo/PR</option>
-                    <option value="Oeste do Paraná">
-                      Outra cidade (Oeste PR)
-                    </option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lead-terreno"
-                    className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4B5563] dark:text-[#8F98A3]"
-                  >
-                    Situação atual
-                  </label>
-                  <select
-                    id="lead-terreno"
-                    value={possuiTerreno}
-                    onChange={(e) => setPossuiTerreno(e.target.value)}
-                    className="w-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:focus:border-[#E5A93C]"
-                  >
-                    <option value="Já tenho terreno">Já tenho terreno</option>
-                    <option value="Já tenho projeto arquitetônico">
-                      Já tenho projeto pronto
-                    </option>
-                    <option value="Estou planejando / buscando terreno">
-                      Ainda planejando
-                    </option>
-                  </select>
-                </div>
               </div>
 
               <div>
                 <label
-                  htmlFor="lead-tipo"
-                  className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#4B5563] dark:text-[#8F98A3]"
+                  htmlFor="lead-cidade"
+                  className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
                 >
-                  Tipo de empreendimento
+                  Cidade do empreendimento
                 </label>
                 <select
-                  id="lead-tipo"
-                  value={tipoObra}
-                  onChange={(e) => setTipoObra(e.target.value)}
-                  className="w-full border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#000204] focus:border-[#000204] focus:outline-none dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:focus:border-[#E5A93C]"
+                  id="lead-cidade"
+                  value={cidade}
+                  onChange={(e) => setCidade(e.target.value)}
+                  className={selectClassName}
                 >
-                  <option value="Casa de Alto Padrão">
-                    Casa de Alto Padrão
-                  </option>
-                  <option value="Prédio / Incorporação">
-                    Prédio / Incorporação
-                  </option>
-                  <option value="Minha Casa Minha Vida">
-                    Minha Casa Minha Vida
-                  </option>
+                  {QUALIFICATION_OPTIONS.cidades.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {cidade === "Outra cidade (informar)" && (
+                <div>
+                  <label
+                    htmlFor="lead-outra-cidade"
+                    className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
+                  >
+                    Informe a cidade
+                  </label>
+                  <input
+                    id="lead-outra-cidade"
+                    type="text"
+                    required
+                    value={outraCidade}
+                    onChange={(e) => setOutraCidade(e.target.value)}
+                    placeholder="Ex.: Marechal Cândido Rondon/PR"
+                    className="w-full rounded-full border border-[#D1D5DB] bg-white px-4 py-3 text-base text-[#000204] placeholder:text-[#6B7280] focus:border-[#000204] focus:outline-none sm:text-sm dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6] dark:placeholder:text-[#8F98A3]/60 dark:focus:border-[#E5A93C]"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label
+                  htmlFor="lead-interesse"
+                  className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
+                >
+                  Qual é o seu interesse?
+                </label>
+                <select
+                  id="lead-interesse"
+                  value={interesse}
+                  onChange={(e) => setInteresse(e.target.value)}
+                  className={selectClassName}
+                >
+                  {QUALIFICATION_OPTIONS.interesses.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lead-etapa"
+                  className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
+                >
+                  Em qual etapa você está?
+                </label>
+                <select
+                  id="lead-etapa"
+                  value={etapa}
+                  onChange={(e) => setEtapa(e.target.value)}
+                  className={selectClassName}
+                >
+                  {QUALIFICATION_OPTIONS.etapas.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lead-viabilizacao"
+                  className="mb-1.5 block text-xs font-semibold text-[#000204] dark:text-[#F4F5F6]"
+                >
+                  Como pretende viabilizar o projeto? (Opcional)
+                </label>
+                <select
+                  id="lead-viabilizacao"
+                  value={viabilizacao}
+                  onChange={(e) => setViabilizacao(e.target.value)}
+                  className={selectClassName}
+                >
+                  <option value="">Selecione uma opção</option>
+                  {QUALIFICATION_OPTIONS.viabilizacao.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -189,12 +248,16 @@ export function FaqAndContact() {
                   </>
                 ) : (
                   <>
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span>Continuar no WhatsApp</span>
+                    <WhatsAppIcon className="h-4 w-4 text-[#25D366] dark:text-[#000204]" />
+                    <span>Enviar mensagem no WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </>
                 )}
               </button>
+
+              <p className="text-center text-xs text-[#6B7280] dark:text-[#8F98A3]">
+                Atendimento personalizado, sem compromisso.
+              </p>
             </form>
           </div>
         </div>

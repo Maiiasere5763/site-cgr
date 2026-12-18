@@ -7,7 +7,7 @@ import { ArchitecturalShaderCanvas } from "@/components/motion/ArchitecturalShad
 import { MagneticLink } from "@/components/motion/MagneticButton";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { assetPath } from "@/lib/asset-path";
-import { buildWhatsAppUrl, CGR_BRAND } from "@/lib/cgr-data";
+import { buildWhatsAppUrl, CGR_BRAND, HERO_METRICS } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 export function Hero() {
@@ -72,11 +72,11 @@ export function Hero() {
 
             <h1
               data-hero-line
-              className="mt-4 font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]"
+              className="mt-4 font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]"
             >
-              É proibido errar{" "}
-              <span className="text-[#B97A14] dark:text-[#E5A93C]">
-                no investimento.
+              Mais do que construir imóveis.{" "}
+              <span className="block text-[#B97A14] dark:text-[#E5A93C]">
+                Construímos patrimônio.
               </span>
             </h1>
 
@@ -85,6 +85,12 @@ export function Hero() {
               className="mt-6 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
             >
               {CGR_BRAND.tagline}
+            </p>
+            <p
+              data-hero-line
+              className="mt-3 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
+            >
+              {CGR_BRAND.subtagline}
             </p>
 
             <div
@@ -99,7 +105,7 @@ export function Hero() {
                 data-cursor-label="WhatsApp"
                 className="rounded-full bg-[#000204] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#0B0E13] dark:bg-[#E5A93C] dark:text-[#000204] dark:hover:bg-[#F5B94B]"
               >
-                <span>Falar com a Engenharia</span>
+                <span>Converse com nossos especialistas</span>
                 <ArrowUpRight className="h-4 w-4" />
               </MagneticLink>
 
@@ -107,7 +113,7 @@ export function Hero() {
                 href="#obras"
                 className="inline-flex items-center gap-1.5 border-b border-[#000204]/25 pb-1 text-sm font-medium hover:border-[#B97A14] hover:text-[#B97A14] dark:border-[#1E242C] dark:hover:border-[#E5A93C] dark:hover:text-[#E5A93C]"
               >
-                <span>Ver Obras Prontas</span>
+                <span>Conheça nossas obras</span>
                 <ArrowDownRight className="h-4 w-4 text-[#B97A14] dark:text-[#E5A93C]" />
               </a>
             </div>
@@ -159,6 +165,22 @@ export function Hero() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div
+          data-hero-line
+          className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E8F0] pt-8 sm:grid-cols-3 dark:border-[#1E242C]"
+        >
+          {HERO_METRICS.map((metric) => (
+            <div key={metric.value} className="text-center">
+              <p className="font-display text-xl font-bold text-[#B97A14] sm:text-2xl dark:text-[#E5A93C]">
+                {metric.value}
+              </p>
+              <p className="mt-1 text-xs text-[#4B5563] dark:text-[#8F98A3]">
+                {metric.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
