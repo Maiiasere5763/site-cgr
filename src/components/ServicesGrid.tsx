@@ -57,7 +57,7 @@ export function ServicesGrid() {
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
-          <div className="w-full">
+          <div className="mx-auto w-full text-center">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
               SOLUÇÕES
             </span>
@@ -67,19 +67,19 @@ export function ServicesGrid() {
                 Nós ajudamos a construir o seu.
               </span>
             </h2>
-            <p className="mt-5 w-full text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Soluções completas em construção civil, com gestão profissional,
               planejamento e qualidade em cada etapa.
             </p>
           </div>
 
-          <div className="w-full max-w-3xl">
-            <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
+          <div className="mx-auto w-full max-w-5xl">
+            <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
               <Image
                 src={assetPath("/images/obras-prontas/casa-05.webp")}
                 alt="Residência de alto padrão com área de lazer e piscina executada pela CGR"
                 fill
-                sizes="(max-width: 1024px) 100vw, 768px"
+                sizes="(max-width: 1280px) 100vw, 1024px"
                 className="object-cover"
               />
             </div>

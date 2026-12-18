@@ -68,7 +68,7 @@ export function PortfolioShowcase() {
             pin: true,
             scrub: 1.6,
             anticipatePin: 1,
-            start: "top 84px",
+            start: "center 52%",
             end: () => `+=${Math.max(600, scrollDistance())}`,
             invalidateOnRefresh: true,
             onUpdate: (self) => setGalleryProgress(self.progress * 100),

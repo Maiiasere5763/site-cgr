@@ -58,7 +58,7 @@ export function HistoriaCGR() {
               </span>
             </h2>
 
-            <div className="mt-6 space-y-4 text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <div className="mt-6 space-y-4 pl-6 text-justify text-base leading-relaxed text-[#4B5563] sm:pl-14 dark:text-[#8F98A3]">
               <p>
                 Desde 2017, a CGR atua no Oeste do Paraná, reunindo experiência
                 empresarial, conhecimento construtivo e gestão profissional para
@@ -76,13 +76,13 @@ export function HistoriaCGR() {
             </div>
           </div>
 
-          <div className="w-full max-w-3xl">
-            <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/50">
+          <div className="mx-auto w-full max-w-5xl">
+            <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/50">
               <Image
                 src={assetPath("/images/obras-prontas/casa-01.webp")}
                 alt="Residência contemporânea executada pela CGR Construtora"
                 fill
-                sizes="(max-width: 1024px) 100vw, 768px"
+                sizes="(max-width: 1280px) 100vw, 1024px"
                 className="object-cover"
               />
             </div>
