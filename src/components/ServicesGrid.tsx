@@ -62,8 +62,8 @@ export function ServicesGrid() {
               SOLUÇÕES
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-              Cada projeto tem um propósito.{" "}
-              <span className="text-[#B97A14] dark:text-[#E5A93C]">
+              <span className="block">Cada projeto tem um propósito.</span>
+              <span className="mt-1 block text-[#B97A14] dark:text-[#E5A93C]">
                 Nós ajudamos a construir o seu.
               </span>
             </h2>

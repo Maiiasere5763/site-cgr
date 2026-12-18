@@ -65,7 +65,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <p
               data-hero-line
-              className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B97A14] dark:text-[#E5A93C]"
+              className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#94A3B8]"
             >
               A CGR é a construtora do investidor imobiliário.
             </p>
@@ -84,7 +84,7 @@ export function Hero() {
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B97A14] dark:text-[#E5A93C]">
                 A CGR é a construtora do investidor imobiliário.
               </p>
-              <p className="font-display text-xl font-bold text-[#000204] sm:text-2xl dark:text-white">
+              <p className="font-display text-base font-semibold text-[#000204] sm:text-lg dark:text-white">
                 Mais do que construir imóveis.{" "}
                 <span className="text-[#B97A14] dark:text-[#E5A93C]">
                   Construímos patrimônio.
@@ -126,10 +126,10 @@ export function Hero() {
 
           {/* Vídeo Institucional otimizado para desktop e celular */}
           <div data-hero-video className="lg:col-span-5">
-            <div className="relative overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] p-2 dark:border-[#1E242C] dark:bg-[#0B0E13]">
-              <div className="relative aspect-[9/14] max-h-[65vh] w-full overflow-hidden bg-[#000204] lg:max-h-none">
+            <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 dark:border-[#1E242C] dark:bg-[#0B0E13]">
+              <div className="relative aspect-[9/14] max-h-[65vh] w-full overflow-hidden rounded-xl bg-[#000204] lg:max-h-none">
                 {!videoReady && (
-                  <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />
+                  <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-xl" />
                 )}
                 <video
                   ref={videoRef}

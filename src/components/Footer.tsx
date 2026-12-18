@@ -39,18 +39,6 @@ export function Footer() {
           >
             Método CGR
           </a>
-          <a
-            href="/sitemap.xml"
-            className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
-          >
-            Sitemap
-          </a>
-          <a
-            href="/llms.txt"
-            className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
-          >
-            llms.txt
-          </a>
         </div>
       </div>
       <div className="mx-auto mt-8 max-w-7xl border-t border-[#E2E8F0] px-6 pt-6 text-xs opacity-75 dark:border-[#1E242C]">

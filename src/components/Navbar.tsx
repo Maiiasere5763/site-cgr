@@ -47,13 +47,13 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label="CGR Construtora - Início"
         >
-          <div className="relative h-10 w-10 overflow-hidden border border-[#E2E8F0] bg-white dark:border-[#1E242C]">
+          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[#E2E8F0] bg-white dark:border-[#1E242C]">
             <Image
               src={assetPath("/images/logo-cgr.webp")}
               alt="Logo CGR Construtora"
               fill
               sizes="40px"
-              className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+              className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
               priority
             />
           </div>
