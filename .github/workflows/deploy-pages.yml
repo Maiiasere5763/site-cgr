@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout v2 (main)
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -27,14 +27,30 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Install dependencies
+      - name: Install dependencies (v2)
         run: npm ci --legacy-peer-deps
 
-      - name: Build static site
+      - name: Build static site (v2)
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_BASE_PATH: "/site-cgr"
         run: npm run build
+
+      - name: Checkout v1 branch
+        uses: actions/checkout@v4
+        with:
+          ref: v1
+          path: _v1
+
+      - name: Install dependencies & build v1
+        working-directory: _v1
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/site-cgr/v1"
+        run: |
+          npm ci --legacy-peer-deps
+          npm run build
+          cp -r out ../out/v1
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
