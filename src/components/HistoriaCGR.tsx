@@ -46,8 +46,8 @@ export function HistoriaCGR() {
       className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <div className="space-y-8">
+          <div className="w-full">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
               SOBRE A CGR
             </span>
@@ -58,7 +58,7 @@ export function HistoriaCGR() {
               </span>
             </h2>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <div className="mt-6 space-y-4 text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               <p>
                 Desde 2017, a CGR atua no Oeste do Paraná, reunindo experiência
                 empresarial, conhecimento construtivo e gestão profissional para
@@ -76,20 +76,20 @@ export function HistoriaCGR() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#1E242C] dark:bg-[#000204]">
+          <div className="w-full max-w-3xl">
+            <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/50">
               <Image
                 src={assetPath("/images/obras-prontas/casa-01.webp")}
                 alt="Residência contemporânea executada pela CGR Construtora"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 768px"
                 className="object-cover"
               />
             </div>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 border-t border-[#E2E8F0] pt-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#1E242C]">
+        <div className="mt-14 grid justify-items-center gap-8 border-t border-[#E2E8F0] pt-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#1E242C]">
           {SOBRE_HIGHLIGHTS.map((item, idx) => {
             const Icon = HIGHLIGHT_ICONS[idx] ?? HardHat;
             return (

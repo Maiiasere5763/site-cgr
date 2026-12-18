@@ -24,9 +24,12 @@ export function PortfolioShowcase() {
   const [transitioning, setTransitioning] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [modalClosing, setModalClosing] = useState(false);
+  const [galleryProgress, setGalleryProgress] = useState(0);
 
   const pinSectionRef = useRef<HTMLElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
   const filteredPhotos = useMemo(() => {
     if (filter === "todas") return OBRAS_PRONTAS_PHOTOS;
@@ -57,24 +60,62 @@ export function PortfolioShowcase() {
             track.scrollWidth - (track.parentElement?.clientWidth ?? 0),
           );
 
-        gsap.to(track, {
+        const tween = gsap.to(track, {
           x: () => -scrollDistance(),
           ease: "none",
           scrollTrigger: {
             trigger: pinSectionRef.current,
             pin: true,
-            scrub: 1,
+            scrub: 1.6,
             anticipatePin: 1,
             start: "top 84px",
             end: () => `+=${Math.max(600, scrollDistance())}`,
             invalidateOnRefresh: true,
+            onUpdate: (self) => setGalleryProgress(self.progress * 100),
           },
         });
+        scrollTriggerRef.current = tween.scrollTrigger ?? null;
       }, pinSectionRef);
 
-      return () => ctx.revert();
+      return () => {
+        scrollTriggerRef.current = null;
+        ctx.revert();
+      };
     }
+    setGalleryProgress(0);
   }, [filter]);
+
+  const handleScrubGallery = (pct: number) => {
+    const clamped = Math.max(0, Math.min(100, pct));
+    setGalleryProgress(clamped);
+    const st = scrollTriggerRef.current;
+    if (st && filter === "todas") {
+      const targetY = st.start + (st.end - st.start) * (clamped / 100);
+      window.scrollTo({ top: targetY, behavior: "auto" });
+      return;
+    }
+    const container = scrollContainerRef.current;
+    if (container) {
+      const maxScroll = Math.max(
+        0,
+        container.scrollWidth - container.clientWidth,
+      );
+      container.scrollTo({
+        left: maxScroll * (clamped / 100),
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const handleContainerScroll = () => {
+    if (scrollTriggerRef.current && filter === "todas") return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    if (maxScroll > 0) {
+      setGalleryProgress((container.scrollLeft / maxScroll) * 100);
+    }
+  };
 
   const handleFilterChange = (next: CategoryFilter) => {
     if (next === filter) return;
@@ -179,10 +220,14 @@ export function PortfolioShowcase() {
         </div>
 
         {/* Trilho horizontal pinado / grid filtrado */}
-        <div className="mt-8 overflow-x-auto lg:overflow-hidden">
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleContainerScroll}
+          className="no-scrollbar mt-8 overflow-x-auto lg:overflow-hidden"
+        >
           <div
             ref={trackRef}
-            className={`transition-all duration-200 ${
+            className={`transition-all duration-500 ease-out ${
               transitioning
                 ? "opacity-0 translate-y-2"
                 : "opacity-100 translate-y-0"
@@ -228,6 +273,48 @@ export function PortfolioShowcase() {
             ))}
           </div>
         </div>
+
+        {/* Scrolling bar animada para rodar as fotos */}
+        {filter === "todas" && (
+          <div className="mt-6 flex items-center gap-4">
+            <button
+              type="button"
+              aria-label="Voltar fotos"
+              onClick={() => handleScrubGallery(galleryProgress - 15)}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#000204] shadow-sm transition-colors hover:border-[#B97A14] hover:text-[#B97A14] dark:border-[#1E242C] dark:bg-[#000204] dark:text-white dark:hover:border-[#E5A93C] dark:hover:text-[#E5A93C]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <div className="relative flex flex-1 items-center">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-[#1E242C]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#B97A14] to-[#E5A93C] transition-[width] duration-150 ease-out"
+                  style={{ width: `${Math.max(5, galleryProgress)}%` }}
+                />
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={0.5}
+                value={galleryProgress}
+                onChange={(e) => handleScrubGallery(Number(e.target.value))}
+                aria-label="Rolar galeria de obras"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+            </div>
+
+            <button
+              type="button"
+              aria-label="Avançar fotos"
+              onClick={() => handleScrubGallery(galleryProgress + 15)}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#000204] shadow-sm transition-colors hover:border-[#B97A14] hover:text-[#B97A14] dark:border-[#1E242C] dark:bg-[#000204] dark:text-white dark:hover:border-[#E5A93C] dark:hover:text-[#E5A93C]"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}
@@ -274,7 +361,7 @@ export function PortfolioShowcase() {
             <div className="relative overflow-hidden rounded-b-2xl bg-[#000204] p-2 sm:p-3">
               <div
                 key={activePhoto.id}
-                className="overflow-hidden rounded-xl animate-[cgr-photo-in_0.35s_ease-out]"
+                className="overflow-hidden rounded-xl animate-[cgr-photo-in_0.5s_cubic-bezier(0.22,1,0.36,1)]"
               >
                 <ProgressiveImage
                   src={activePhoto.src}

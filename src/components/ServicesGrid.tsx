@@ -56,30 +56,30 @@ export function ServicesGrid() {
       className="border-b border-[#E2E8F0] bg-white py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="space-y-8">
+          <div className="w-full">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
               SOLUÇÕES
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] tracking-[-0.02em] sm:text-5xl">
               <span className="block">Cada projeto tem um propósito.</span>
-              <span className="mt-1 block text-[#B97A14] dark:text-[#E5A93C]">
+              <span className="mt-1.5 block text-[#B97A14] dark:text-[#E5A93C]">
                 Nós ajudamos a construir o seu.
               </span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mt-5 w-full text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Soluções completas em construção civil, com gestão profissional,
               planejamento e qualidade em cada etapa.
             </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm dark:border-[#1E242C] dark:bg-[#0B0E13]">
+          <div className="w-full max-w-3xl">
+            <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
               <Image
                 src={assetPath("/images/obras-prontas/casa-05.webp")}
                 alt="Residência de alto padrão com área de lazer e piscina executada pela CGR"
                 fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                sizes="(max-width: 1024px) 100vw, 768px"
                 className="object-cover"
               />
             </div>

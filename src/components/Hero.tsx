@@ -61,8 +61,8 @@ export function Hero() {
       <ArchitecturalShaderCanvas palette="petrol" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="space-y-10">
+          <div className="w-full">
             <h1
               data-hero-line
               className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]"
@@ -73,20 +73,17 @@ export function Hero() {
               </span>
             </h1>
 
-            <div data-hero-line className="mt-6 max-w-xl space-y-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B97A14] dark:text-[#E5A93C]">
-                A CGR é a construtora do investidor imobiliário.
-              </p>
+            <div data-hero-line className="mt-6 max-w-3xl space-y-3">
               <p className="font-display text-base font-semibold text-[#000204] sm:text-lg dark:text-white">
                 Mais do que construir imóveis.{" "}
                 <span className="text-[#B97A14] dark:text-[#E5A93C]">
                   Construímos patrimônio.
                 </span>
               </p>
-              <p className="text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              <p className="text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
                 {CGR_BRAND.tagline}
               </p>
-              <p className="text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              <p className="text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
                 {CGR_BRAND.subtagline}
               </p>
             </div>
@@ -117,10 +114,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Vídeo Institucional otimizado para desktop e celular */}
-          <div data-hero-video className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 dark:border-[#1E242C] dark:bg-[#0B0E13]">
-              <div className="relative aspect-[9/14] max-h-[65vh] w-full overflow-hidden rounded-xl bg-[#000204] lg:max-h-none">
+          {/* Vídeo Institucional abaixo do texto */}
+          <div data-hero-video className="mx-auto w-full max-w-md">
+            <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 shadow-xl shadow-black/10 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/40">
+              <div className="relative aspect-[9/14] max-h-[65vh] w-full overflow-hidden rounded-xl bg-[#000204] lg:max-h-[580px]">
                 {!videoReady && (
                   <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-xl" />
                 )}
@@ -157,9 +154,6 @@ export function Hero() {
                     </>
                   )}
                 </button>
-              </div>
-              <div className="flex items-center justify-between px-2 pt-3 pb-1 font-mono text-[11px] text-[#4B5563] dark:text-[#8F98A3]">
-                <span>Vídeo Institucional CGR</span>
               </div>
             </div>
           </div>
