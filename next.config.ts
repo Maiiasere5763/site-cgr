@@ -1,12 +1,13 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "/site-cgr";
 
 const nextConfig: NextConfig = {
   ...(isGitHubPages
     ? {
         output: "export",
-        basePath: "/site-cgr",
+        basePath: pagesBasePath,
         images: { unoptimized: true },
       }
     : {
