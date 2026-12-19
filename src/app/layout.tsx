@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionSystem } from "@/components/motion/MotionSystem";
 import { ThemeProvider } from "@/components/motion/ThemeProvider";
+import { assetPath } from "@/lib/asset-path";
 import { CGR_BRAND, SEO_KEYWORDS } from "@/lib/cgr-data";
 import "./globals.css";
 
@@ -34,6 +35,10 @@ export const metadata: Metadata = {
   keywords: SEO_KEYWORDS,
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: [{ url: assetPath("/images/favicon-cgr.png"), type: "image/png" }],
+    apple: assetPath("/images/favicon-cgr.png"),
   },
   verification: googleVerification ? { google: googleVerification } : undefined,
   openGraph: {
