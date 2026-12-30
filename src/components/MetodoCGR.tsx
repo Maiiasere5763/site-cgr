@@ -68,7 +68,7 @@ export function MetodoCGR() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
           <div className="w-full">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               MÉTODO CGR
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
@@ -97,7 +97,7 @@ export function MetodoCGR() {
 
         <div className="mt-14 flex items-center gap-4">
           <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-[#1E242C]" />
-          <span className="text-center font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+          <span className="text-center font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
             OS 3 PILARES DO MÉTODO CGR
           </span>
           <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-[#1E242C]" />

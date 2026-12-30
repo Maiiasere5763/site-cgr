@@ -182,7 +182,7 @@ export function FaqAndContact() {
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+          <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
             Perguntas Diretas
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
@@ -227,9 +227,9 @@ export function FaqAndContact() {
         </div>
 
         <div id="contato" className="lg:col-span-7">
-          <div className="overflow-visible rounded-2xl border-2 border-[#B97A14] bg-[#F8FAFC] p-7 shadow-2xl shadow-[#B97A14]/15 sm:p-9 dark:border-[#E5A93C] dark:bg-[#0B0E13] dark:shadow-black/60">
+          <div className="overflow-visible rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-lg shadow-black/[0.04] sm:p-9 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
             <div className="border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+              <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
                 VAMOS CONVERSAR SOBRE SEU PROJETO
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">

@@ -32,13 +32,21 @@ html {
   scroll-behavior: smooth;
   background-color: var(--background);
   color: var(--foreground);
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 122, 20, 0.35) transparent;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: rgba(185, 122, 20, 0.35);
+  border-radius: 9999px;
 }
 
 .cgr-select {

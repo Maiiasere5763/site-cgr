@@ -2,14 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ArrowUpRight,
-  Building2,
-  Home,
-  Layers,
-  MapPin,
-  Target,
-} from "lucide-react";
+import { ArrowUpRight, Target } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { MagneticLink } from "@/components/motion/MagneticButton";
@@ -19,8 +12,6 @@ import { buildWhatsAppUrl, SERVICES } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SERVICE_ICONS = [Home, Layers, Building2, MapPin];
 
 export function ServicesGrid() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -58,7 +49,7 @@ export function ServicesGrid() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
           <div className="mx-auto w-full text-center">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               SOLUÇÕES
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] tracking-[-0.02em] sm:text-5xl">
@@ -87,53 +78,49 @@ export function ServicesGrid() {
         </div>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, idx) => {
-            const Icon = SERVICE_ICONS[idx] ?? Home;
-            return (
-              <article
-                key={service.id}
-                data-service-card
-                className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-colors hover:border-[#B97A14]/50 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:hover:border-[#E5A93C]/50"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#000204]">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
+          {SERVICES.map((service) => (
+            <article
+              key={service.id}
+              data-service-card
+              className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-colors hover:border-[#B97A14]/50 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:hover:border-[#E5A93C]/50"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#000204]">
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <Icon className="h-6 w-6 text-[#B97A14] dark:text-[#E5A93C]" />
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-                    {service.description}
-                  </p>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-lg font-bold leading-snug">
+                  {service.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+                  {service.description}
+                </p>
 
-                  <div className="mt-5 pt-2">
-                    <a
-                      href={buildWhatsAppUrl(service.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent("cta_service_card_click", {
-                          service: service.id,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 border-b border-[#B97A14]/40 pb-0.5 text-sm font-semibold text-[#B97A14] transition-colors hover:border-[#B97A14] dark:border-[#E5A93C]/40 dark:text-[#E5A93C] dark:hover:border-[#E5A93C]"
-                    >
-                      <span>Saiba mais</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                <div className="mt-5 pt-2">
+                  <a
+                    href={buildWhatsAppUrl(service.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("cta_service_card_click", {
+                        service: service.id,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 border-b border-[#B97A14]/40 pb-0.5 text-sm font-semibold text-[#B97A14] transition-colors hover:border-[#B97A14] dark:border-[#E5A93C]/40 dark:text-[#E5A93C] dark:hover:border-[#E5A93C]"
+                  >
+                    <span>Saiba mais</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center sm:flex-row sm:p-8 sm:text-left dark:border-[#1E242C] dark:bg-[#0B0E13]">

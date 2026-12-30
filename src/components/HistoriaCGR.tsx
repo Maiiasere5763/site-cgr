@@ -48,7 +48,7 @@ export function HistoriaCGR() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
           <div className="w-full">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               SOBRE A CGR
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
@@ -58,7 +58,7 @@ export function HistoriaCGR() {
               </span>
             </h2>
 
-            <div className="mt-6 space-y-4 pl-6 text-justify text-base leading-relaxed text-[#4B5563] sm:pl-14 dark:text-[#8F98A3]">
+            <div className="mt-6 max-w-[65ch] space-y-4 pl-6 text-left text-base leading-relaxed text-[#4B5563] sm:pl-14 dark:text-[#8F98A3]">
               <p>
                 Desde 2017, a CGR atua no Oeste do Paraná, reunindo experiência
                 empresarial, conhecimento construtivo e gestão profissional para

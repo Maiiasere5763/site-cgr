@@ -3,7 +3,6 @@
 import { gsap } from "gsap";
 import { ArrowDownRight, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ArchitecturalShaderCanvas } from "@/components/motion/ArchitecturalShaderCanvas";
 import { MagneticLink } from "@/components/motion/MagneticButton";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { assetPath } from "@/lib/asset-path";
@@ -58,8 +57,6 @@ export function Hero() {
       ref={rootRef}
       className="relative overflow-hidden border-b border-[#E2E8F0] bg-white pt-10 pb-16 text-[#000204] lg:pt-16 lg:pb-24 dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F8FAFC]"
     >
-      <ArchitecturalShaderCanvas palette="petrol" />
-
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -74,10 +71,10 @@ export function Hero() {
             </h1>
 
             <div data-hero-line className="mt-6 max-w-xl space-y-3">
-              <p className="text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              <p className="text-left text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
                 {CGR_BRAND.tagline}
               </p>
-              <p className="text-justify text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+              <p className="text-left text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
                 {CGR_BRAND.subtagline}
               </p>
             </div>

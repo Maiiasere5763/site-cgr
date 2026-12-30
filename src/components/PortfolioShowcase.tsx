@@ -177,7 +177,7 @@ export function PortfolioShowcase() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-5">
           <div className="w-full border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B97A14] dark:text-[#E5A93C]">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               NOSSAS OBRAS
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
@@ -265,7 +265,7 @@ export function PortfolioShowcase() {
                   <p className="text-xs font-medium leading-snug text-white">
                     {photo.caption}
                   </p>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-[#E5A93C]">
+                  <span className="shrink-0 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5A93C]">
                     {photo.category}
                   </span>
                 </div>
