@@ -71,13 +71,13 @@ export function MetodoCGR() {
             <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               MÉTODO CGR
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl">
               Grandes resultados começam com{" "}
               <span className="text-[#B97A14] dark:text-[#E5A93C]">
                 boas decisões.
               </span>
             </h2>
-            <p className="mt-5 w-full text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Um método de trabalho que une experiência, gestão e visão
               patrimonial para transformar projetos em construções seguras,
               eficientes e de alto valor.

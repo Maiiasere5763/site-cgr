@@ -62,7 +62,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <h1
               data-hero-line
-              className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]"
+              className="font-display text-[clamp(2.2rem,3.6vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-balance"
             >
               Mais do que construir imóveis.{" "}
               <span className="block text-[#B97A14] dark:text-[#E5A93C]">
@@ -70,7 +70,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <div data-hero-line className="mt-6 max-w-xl space-y-3">
+            <div data-hero-line className="mt-6 max-w-[54ch] space-y-3">
               <p className="text-left text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
                 {CGR_BRAND.tagline}
               </p>

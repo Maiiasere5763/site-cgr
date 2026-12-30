@@ -180,13 +180,13 @@ export function PortfolioShowcase() {
             <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
               NOSSAS OBRAS
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl">
               Nossa qualidade está presente{" "}
               <span className="text-[#B97A14] dark:text-[#E5A93C]">
                 em cada detalhe.
               </span>
             </h2>
-            <p className="mt-3 w-full text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
+            <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
               Conheça projetos que traduzem nossa experiência, capacidade de
               execução e compromisso com a qualidade construtiva.
             </p>
