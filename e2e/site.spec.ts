@@ -9,7 +9,7 @@ test.describe("CGR Construtora — E2E, Mobile & SEO", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /É proibido errar no investimento/i,
+        name: /Mais do que construir imóveis/i,
       }),
     ).toBeVisible();
 
