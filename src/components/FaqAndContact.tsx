@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, ChevronDown, Loader2 } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
   buildLeadMessage,
@@ -178,16 +179,14 @@ export function FaqAndContact() {
   return (
     <section
       id="duvidas"
-      className="bg-white py-20 text-[#000204] lg:py-28 dark:bg-[#000204] dark:text-[#F4F5F6]"
+      className="scroll-mt-20 bg-white py-20 text-[#000204] lg:py-28 dark:bg-[#000204] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
-            Perguntas Diretas
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-            Dúvidas antes de fechar o investimento.
-          </h2>
+          <SectionHeader
+            eyebrow="Perguntas Diretas"
+            title="Dúvidas antes de fechar o investimento."
+          />
 
           <div className="mt-8 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] dark:divide-[#1E242C] dark:border-[#1E242C]">
             {FAQS.map((faq, idx) => {
@@ -226,8 +225,8 @@ export function FaqAndContact() {
           </div>
         </div>
 
-        <div id="contato" className="lg:col-span-7">
-          <div className="overflow-visible rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-lg shadow-black/[0.04] sm:p-9 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
+        <div id="contato" className="scroll-mt-20 lg:col-span-7">
+          <div className="overflow-visible rounded-2xl border border-[#B97A14]/35 bg-[#F8FAFC] p-7 shadow-lg shadow-black/[0.04] sm:p-9 dark:border-[#E5A93C]/35 dark:bg-[#0B0E13] dark:shadow-black/50">
             <div className="border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
               <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
                 VAMOS CONVERSAR SOBRE SEU PROJETO

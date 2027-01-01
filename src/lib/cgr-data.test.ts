@@ -29,7 +29,7 @@ describe("cgr-data", () => {
 
     expect(serialized).not.toContain("promais");
     expect(CGR_BRAND.name).toBe("CGR Construtora");
-    expect(CGR_BRAND.domain).toBe("https://construtoracgr.com.br");
+    expect(CGR_BRAND.domain).toBe("https://cgrconstrutora.com.br");
     expect(CGR_BRAND.positioning).toContain("INTELIGÊNCIA IMOBILIÁRIA");
     expect(CGR_BRAND.foundationYear).toBe(2017);
   });
@@ -37,7 +37,7 @@ describe("cgr-data", () => {
   it("builds valid WhatsApp URL with default and custom messages", () => {
     const defaultUrl = buildWhatsAppUrl();
     expect(defaultUrl).toContain("https://wa.me/554522210109?text=");
-    expect(decodeURIComponent(defaultUrl)).toContain("construtoracgr.com.br");
+    expect(decodeURIComponent(defaultUrl)).toContain("cgrconstrutora.com.br");
 
     const customUrl = buildWhatsAppUrl("  Orçamento Cascavel  ");
     expect(customUrl).toBe(

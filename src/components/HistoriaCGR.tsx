@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar, HardHat, Home, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { assetPath } from "@/lib/asset-path";
 import { SOBRE_HIGHLIGHTS } from "@/lib/cgr-data";
 
@@ -43,38 +44,40 @@ export function HistoriaCGR() {
     <section
       id="historia"
       ref={sectionRef}
-      className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
+      className="scroll-mt-20 border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
-          <div className="w-full">
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
-              SOBRE A CGR
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl">
-              Uma trajetória construída sobre{" "}
-              <span className="text-[#B97A14] dark:text-[#E5A93C]">
-                bases sólidas.
-              </span>
-            </h2>
-
-            <div className="mt-6 max-w-[65ch] space-y-4 text-left text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-              <p>
-                Desde 2017, a CGR atua no Oeste do Paraná, reunindo experiência
-                empresarial, conhecimento construtivo e gestão profissional para
-                transformar projetos em realidade.
-              </p>
-              <p>
-                Nossa atuação vai além da execução de obras. Trabalhamos para
-                orientar decisões, organizar investimentos e entregar soluções
-                construtivas alinhadas aos objetivos de cada cliente.
-              </p>
-              <p>
-                Seja para morar, investir ou desenvolver um empreendimento,
-                acreditamos que grandes resultados começam com boas decisões.
-              </p>
-            </div>
-          </div>
+          <SectionHeader
+            eyebrow="SOBRE A CGR"
+            title={
+              <>
+                Uma trajetória construída sobre{" "}
+                <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                  bases sólidas.
+                </span>
+              </>
+            }
+            descriptionClassName="mt-6 max-w-[65ch] space-y-4 text-left text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
+            description={
+              <>
+                <p>
+                  Desde 2017, a CGR atua no Oeste do Paraná, reunindo
+                  experiência empresarial, conhecimento construtivo e gestão
+                  profissional para transformar projetos em realidade.
+                </p>
+                <p>
+                  Nossa atuação vai além da execução de obras. Trabalhamos para
+                  orientar decisões, organizar investimentos e entregar soluções
+                  construtivas alinhadas aos objetivos de cada cliente.
+                </p>
+                <p>
+                  Seja para morar, investir ou desenvolver um empreendimento,
+                  acreditamos que grandes resultados começam com boas decisões.
+                </p>
+              </>
+            }
+          />
 
           <div className="w-full">
             <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/50">

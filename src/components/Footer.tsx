@@ -52,6 +52,18 @@ export function Footer() {
           >
             Método CGR
           </a>
+          <a
+            href="#duvidas"
+            className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
+          >
+            Dúvidas
+          </a>
+          <a
+            href="#contato"
+            className="hover:text-[#B97A14] dark:hover:text-[#E5A93C]"
+          >
+            Contato
+          </a>
         </div>
       </div>
       <div className="mx-auto mt-8 max-w-7xl border-t border-[#E2E8F0] px-6 pt-6 text-xs opacity-75 dark:border-[#1E242C]">

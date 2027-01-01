@@ -55,12 +55,12 @@ export const CGR_BRAND = {
   subtagline:
     "Residências de alto padrão, construções para investimento e empreendimentos imobiliários.",
   foundationYear: 2017,
-  domain: "https://construtoracgr.com.br",
+  domain: "https://cgrconstrutora.com.br",
   whatsappNumber: "554522210109",
   whatsappDisplay: "(45) 2221-0109",
   instagramHandle: "@cgrconstrutora",
   regions: ["Cascavel/PR", "Toledo/PR", "Oeste do Paraná"],
-  email: "contato@construtoracgr.com.br",
+  email: "contato@cgrconstrutora.com.br",
   address: "Cascavel, Paraná. Atendimento no Oeste do PR.",
 } as const;
 
@@ -121,7 +121,7 @@ export const SEO_KEYWORDS = [
 
 export function buildWhatsAppUrl(customMessage?: string): string {
   const defaultMsg =
-    "Olá! Vim pelo site construtoracgr.com.br e quero conversar sobre um investimento ou obra com a CGR.";
+    "Olá! Vim pelo site cgrconstrutora.com.br e quero conversar sobre um investimento ou obra com a CGR.";
   const encoded = encodeURIComponent(customMessage?.trim() || defaultMsg);
   return `https://wa.me/${CGR_BRAND.whatsappNumber}?text=${encoded}`;
 }

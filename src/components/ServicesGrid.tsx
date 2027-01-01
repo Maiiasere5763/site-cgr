@@ -6,6 +6,7 @@ import { ArrowUpRight, Target } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { MagneticLink } from "@/components/motion/MagneticButton";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { assetPath } from "@/lib/asset-path";
 import { buildWhatsAppUrl, SERVICES } from "@/lib/cgr-data";
@@ -44,25 +45,28 @@ export function ServicesGrid() {
     <section
       id="especialidades"
       ref={sectionRef}
-      className="border-b border-[#E2E8F0] bg-white py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6]"
+      className="scroll-mt-20 border-b border-[#E2E8F0] bg-white py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#000204] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
-          <div className="w-full">
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
-              SOLUÇÕES
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-balance sm:text-5xl">
-              <span className="block">Cada projeto tem um propósito.</span>
-              <span className="mt-1.5 block text-[#B97A14] dark:text-[#E5A93C]">
-                Nós ajudamos a construir o seu.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-              Soluções completas em construção civil, com gestão profissional,
-              planejamento e qualidade em cada etapa.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="SOLUÇÕES"
+            title={
+              <>
+                <span className="block">Cada projeto tem um propósito.</span>
+                <span className="mt-1.5 block text-[#B97A14] dark:text-[#E5A93C]">
+                  Nós ajudamos a construir o seu.
+                </span>
+              </>
+            }
+            descriptionClassName="mt-5 max-w-[62ch] text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
+            description={
+              <p>
+                Soluções completas em construção civil, com gestão profissional,
+                planejamento e qualidade em cada etapa.
+              </p>
+            }
+          />
 
           <div className="w-full">
             <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-xl shadow-black/15 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/50">
@@ -82,7 +86,7 @@ export function ServicesGrid() {
             <article
               key={service.id}
               data-service-card
-              className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-colors hover:border-[#B97A14]/50 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:hover:border-[#E5A93C]/50"
+              className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm shadow-black/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B97A14]/50 hover:shadow-md dark:border-[#1E242C] dark:bg-[#0B0E13] dark:shadow-black/40 dark:hover:border-[#E5A93C]/50"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#000204]">
                 <Image

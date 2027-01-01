@@ -18,6 +18,7 @@ import {
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { MagneticLink } from "@/components/motion/MagneticButton";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { assetPath } from "@/lib/asset-path";
 import {
@@ -63,28 +64,30 @@ export function MetodoCGR() {
     <section
       id="metodo-cgr"
       ref={sectionRef}
-      className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
+      className="scroll-mt-20 border-b border-[#E2E8F0] bg-[#F8FAFC] py-20 text-[#000204] lg:py-28 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-8">
-          <div className="w-full">
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
-              MÉTODO CGR
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl">
-              Grandes resultados começam com{" "}
-              <span className="text-[#B97A14] dark:text-[#E5A93C]">
-                boas decisões.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-              Um método de trabalho que une experiência, gestão e visão
-              patrimonial para transformar projetos em construções seguras,
-              eficientes e de alto valor.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="MÉTODO CGR"
+            title={
+              <>
+                Grandes resultados começam com{" "}
+                <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                  boas decisões.
+                </span>
+              </>
+            }
+            description={
+              <p>
+                Um método de trabalho que une experiência, gestão e visão
+                patrimonial para transformar projetos em construções seguras,
+                eficientes e de alto valor.
+              </p>
+            }
+          />
 
-          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#1E242C] dark:bg-[#000204]">
+          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-black/10 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/50">
             <Image
               src={assetPath("/images/obras-prontas/casa-10.webp")}
               alt="Projeto arquitetônico executado com o Método CGR"
@@ -110,7 +113,7 @@ export function MetodoCGR() {
               <article
                 key={pilar.id}
                 data-metodo-item
-                className="flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-white p-6 text-center md:p-7 dark:border-[#1E242C] dark:bg-[#000204]"
+                className="flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-white p-6 text-center shadow-sm shadow-black/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B97A14]/50 hover:shadow-md md:p-7 dark:border-[#1E242C] dark:bg-[#000204] dark:shadow-black/40 dark:hover:border-[#E5A93C]/50"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B97A14]/10 text-[#B97A14] dark:bg-[#E5A93C]/10 dark:text-[#E5A93C]">
                   <Icon className="h-6 w-6" />

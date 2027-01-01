@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProgressiveImage } from "@/components/ui/Skeleton";
 import { OBRAS_PRONTAS_PHOTOS, type ObraPhoto } from "@/lib/cgr-data";
 import { trackEvent } from "@/lib/observability";
@@ -172,25 +173,29 @@ export function PortfolioShowcase() {
     <section
       id="obras"
       ref={pinSectionRef}
-      className="overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 text-[#000204] lg:py-20 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
+      className="scroll-mt-20 overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 text-[#000204] lg:py-20 dark:border-[#1E242C] dark:bg-[#0B0E13] dark:text-[#F4F5F6]"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="space-y-5">
-          <div className="w-full border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]">
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#B97A14] dark:text-[#E5A93C]">
-              NOSSAS OBRAS
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl">
-              Nossa qualidade está presente{" "}
-              <span className="text-[#B97A14] dark:text-[#E5A93C]">
-                em cada detalhe.
-              </span>
-            </h2>
-            <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]">
-              Conheça projetos que traduzem nossa experiência, capacidade de
-              execução e compromisso com a qualidade construtiva.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="NOSSAS OBRAS"
+            className="border-b border-[#E2E8F0] pb-6 dark:border-[#1E242C]"
+            title={
+              <>
+                Nossa qualidade está presente{" "}
+                <span className="text-[#B97A14] dark:text-[#E5A93C]">
+                  em cada detalhe.
+                </span>
+              </>
+            }
+            descriptionClassName="mt-3 max-w-[65ch] text-sm leading-relaxed text-[#4B5563] dark:text-[#8F98A3]"
+            description={
+              <p>
+                Conheça projetos que traduzem nossa experiência, capacidade de
+                execução e compromisso com a qualidade construtiva.
+              </p>
+            }
+          />
 
           <div
             role="tablist"

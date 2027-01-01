@@ -131,7 +131,7 @@ export function Hero() {
                   type="button"
                   onClick={toggleAudio}
                   aria-label={muted ? "Ativar som do vídeo" : "Silenciar vídeo"}
-                  className="absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#000204]/80 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                  className="absolute right-3 bottom-3 z-20 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/25 bg-[#000204]/80 px-3.5 py-2 text-[11px] font-medium text-white backdrop-blur-md transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C]"
                 >
                   {muted ? (
                     <>

@@ -112,7 +112,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#E2E8F0] text-[#000204] md:hidden dark:border-[#1E242C] dark:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] text-[#000204] transition-colors hover:border-[#000204] md:hidden dark:border-[#1E242C] dark:text-white dark:hover:border-[#E5A93C]"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

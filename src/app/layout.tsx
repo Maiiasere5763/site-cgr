@@ -83,6 +83,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-[#000204] dark:bg-[#000204] dark:text-[#F8FAFC]">
+        <a
+          href="#conteudo-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#000204] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white dark:focus:bg-[#E5A93C] dark:focus:text-[#000204]"
+        >
+          Pular para o conteúdo
+        </a>
         <ThemeProvider>
           <MotionSystem>{children}</MotionSystem>
         </ThemeProvider>
