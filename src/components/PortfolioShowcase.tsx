@@ -70,7 +70,7 @@ export function PortfolioShowcase() {
             scrub: 1.6,
             anticipatePin: 1,
             start: "center 52%",
-            end: () => `+=${Math.max(600, scrollDistance())}`,
+            end: () => `+=${Math.min(2400, Math.max(800, scrollDistance()))}`,
             invalidateOnRefresh: true,
             onUpdate: (self) => setGalleryProgress(self.progress * 100),
           },
