@@ -16,6 +16,14 @@ export function Hero() {
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      if (video.readyState >= 1) {
+        setVideoReady(true);
+      }
+      video.play().catch(() => {});
+    }
+
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -120,8 +128,12 @@ export function Hero() {
                   muted={muted}
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="auto"
+                  onLoadedMetadata={() => setVideoReady(true)}
                   onLoadedData={() => setVideoReady(true)}
+                  onCanPlay={() => setVideoReady(true)}
+                  onPlaying={() => setVideoReady(true)}
+                  onError={() => setVideoReady(true)}
                   className="h-full w-full object-cover"
                 >
                   <track kind="captions" label="Português" />
